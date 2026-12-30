@@ -2,6 +2,12 @@
 vim.o.number = false
 vim.o.relativenumber = true
 
+-- Indent with 2 spaces by default. guess-indent still follows the style of existing
+-- files, and filetypes that require tabs (Go, Makefile) keep them.
+vim.o.expandtab = true
+vim.o.tabstop = 2
+vim.o.shiftwidth = 2
+
 local map = vim.keymap.set
 map('n', '<leader>s', '<cmd>wincmd s<cr>', { desc = '[S]plit horizontal / Search' })
 map('n', '<leader>v', '<cmd>wincmd v<cr>', { desc = 'Split [V]ertical' })

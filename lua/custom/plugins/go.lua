@@ -4,6 +4,17 @@ require('nvim-treesitter').install { 'go', 'gomod', 'gosum', 'gowork' }
 
 local group = vim.api.nvim_create_augroup('custom-go', { clear = true })
 
+-- Go indents with tabs: show them 4 columns wide (the file itself is unaffected)
+vim.api.nvim_create_autocmd('FileType', {
+  group = group,
+  pattern = { 'go', 'gomod', 'gowork' },
+  callback = function()
+    vim.bo.expandtab = false
+    vim.bo.tabstop = 4
+    vim.bo.shiftwidth = 0 -- follow tabstop
+  end,
+})
+
 -- goimports = gofmt + add/remove imports
 require('conform').formatters_by_ft.go = { 'goimports' }
 vim.api.nvim_create_autocmd('BufWritePre', {

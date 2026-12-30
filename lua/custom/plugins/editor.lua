@@ -8,6 +8,9 @@ vim.o.expandtab = true
 vim.o.tabstop = 2
 vim.o.shiftwidth = 2
 
+-- Show tabs as blank space instead of kickstart's '»'
+vim.opt.listchars:append { tab = '  ' }
+
 local map = vim.keymap.set
 map('n', '<leader>s', '<cmd>wincmd s<cr>', { desc = '[S]plit horizontal / Search' })
 map('n', '<leader>v', '<cmd>wincmd v<cr>', { desc = 'Split [V]ertical' })
